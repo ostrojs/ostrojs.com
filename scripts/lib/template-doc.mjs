@@ -70,10 +70,10 @@ function pager({ version, data, page }) {
 }
 
 export function renderDocPage(ctx) {
-    const { version, versions, slugMap, page } = ctx;
+    const { version, versions, slugMap, page, editPrefix = '' } = ctx;
     const options = versions.map((v) => `<option value="${v}"${v === version ? ' selected' : ''}>${v}</option>`).join('');
     const banner = version === '2.x' ? '' : `<div class="archive-banner">You are viewing the OstroJS ${version} documentation, which is no longer updated. <a href="/docs/2.x/${slugMap['2.x'].includes(page.slug) ? page.slug : 'installation'}">Switch to 2.x</a> for the latest release.</div>`;
-    const edit = version === '2.x' ? `<p class="edit-page"><a href="https://github.com/ostrojs/docs/edit/dev/${page.slug}.md" rel="noopener">Edit this page on GitHub</a></p>` : '';
+    const edit = version === '2.x' ? `<p class="edit-page"><a href="https://github.com/ostrojs/docs/edit/dev/${editPrefix}${page.slug}.md" rel="noopener">Edit this page on GitHub</a></p>` : '';
     return `<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -15,14 +15,17 @@ const out = (file, content) => {
     fs.writeFileSync(path.join('dist', file), content);
 };
 
-const data = Object.fromEntries(VERSIONS.map((v) => [v, loadVersion(`.docs/${v}`)]));
+const docDir = (v) => (fs.existsSync(`.docs/${v}/docs/documentation.md`) ? `.docs/${v}/docs` : `.docs/${v}`);
+const docsDirs = Object.fromEntries(VERSIONS.map((v) => [v, docDir(v)]));
+const data = Object.fromEntries(VERSIONS.map((v) => [v, loadVersion(docsDirs[v])]));
 const slugMap = Object.fromEntries(VERSIONS.map((v) => [v, data[v].ordered]));
 let count = 0;
 
 for (const version of VERSIONS) {
+    const editPrefix = docsDirs[version].endsWith('/docs') ? 'docs/' : '';
     for (const page of data[version].pages.values()) {
-        out(`docs/${version}/${page.slug}/index.html`, renderDocPage({ version, versions: VERSIONS, slugMap, data: data[version], page }));
-        const raw = fs.readFileSync(`.docs/${version}/${page.slug}.md`, 'utf8');
+        out(`docs/${version}/${page.slug}/index.html`, renderDocPage({ version, versions: VERSIONS, slugMap, data: data[version], page, editPrefix }));
+        const raw = fs.readFileSync(`${docsDirs[version]}/${page.slug}.md`, 'utf8');
         out(`llm/${version}/${page.slug}`, llmPageText(version, page, raw));
         count++;
     }
