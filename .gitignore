@@ -1,5 +1,6 @@
 node_modules
 dist
 .docs
-.vercel
 .serve.json
+.env*
+.wrangler

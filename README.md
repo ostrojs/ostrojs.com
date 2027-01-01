@@ -32,6 +32,7 @@ DOCS_LOCAL=../docs-checkouts npm run docs:fetch && npm run build:assets && npm r
 
 - `scripts/build-pages.mjs` orchestrates the build; helpers are in `scripts/lib/`.
 - `src/js/document.js` runs the docs UI (sidebar, TS/JS tabs, copy buttons); `src/js/docs-search.js` runs search.
-- `vercel.json` holds redirects, rewrites and headers.
+- `edge.config.json` holds redirects, rewrites and headers; the build turns it into Cloudflare `_redirects` and `_headers`.
+- `wrangler.jsonc` is the Cloudflare config; `.github/workflows/` deploys previews (one per PR) and production.
 
 Documentation content changes belong in [ostrojs/docs](https://github.com/ostrojs/docs). Open pull requests here only for site code or design, against `dev` from a fork.

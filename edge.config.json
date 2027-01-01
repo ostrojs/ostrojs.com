@@ -1,0 +1,91 @@
+{
+  "redirects": [
+    {
+      "source": "/docs/alpha",
+      "destination": "/docs/2.x/installation",
+      "permanent": true
+    },
+    {
+      "source": "/docs/alpha/:path*",
+      "destination": "/docs/2.x/installation",
+      "permanent": true
+    },
+    {
+      "source": "/docs/2.x",
+      "destination": "/docs/2.x/installation",
+      "permanent": false
+    },
+    {
+      "source": "/docs/1.x",
+      "destination": "/docs/1.x/installation",
+      "permanent": false
+    },
+    {
+      "source": "/docs",
+      "destination": "/docs/2.x/installation",
+      "permanent": false
+    },
+    {
+      "source": "/llm/:version",
+      "destination": "/llm-index/:version.txt",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/site.xml",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/ai/context",
+      "destination": "/api/ai/context.json"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/llm/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/search-index-(.*).json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ]
+}

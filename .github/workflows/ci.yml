@@ -27,3 +27,15 @@ jobs:
           test -f dist/search-index-2.x.json
           test -f dist/llms.txt
           test -f dist/site.xml
+          test -f dist/_redirects
+      - name: Save build for preview deploy
+        if: github.event_name == 'pull_request'
+        run: echo "${{ github.event.pull_request.number }}" > dist-pr-number.txt
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: site-dist
+          path: |
+            dist
+            dist-pr-number.txt
+          retention-days: 3

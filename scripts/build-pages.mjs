@@ -7,6 +7,7 @@ import { buildSearchIndex } from './lib/search-index.mjs';
 import { llmPageText, llmIndexText, llmsTxt, aiContextJson } from './lib/llm.mjs';
 import { sitemapXml, redirectPage } from './lib/seo.mjs';
 import { renderStatic } from './lib/static-pages.mjs';
+import { writeEdgeConfig } from './lib/edge-config.mjs';
 
 const VERSIONS = ['2.x', '1.x'];
 const out = (file, content) => {
@@ -37,4 +38,5 @@ out('site.xml', sitemapXml(data));
 for (const name of ['privacy', 'terms']) out(`${name}/index.html`, renderStatic(name));
 out('index.html', renderStatic('home'));
 out('404.html', renderStatic('404'));
+writeEdgeConfig();
 console.log(`Built ${count} doc pages, ${VERSIONS.length} search indexes, static pages, llm + sitemap files.`);
